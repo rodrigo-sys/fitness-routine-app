@@ -67,8 +67,8 @@ export function CountDown({ duration, style }: { duration: number, style: StyleP
     <View>
       <Text style={style}>{remaining}</Text>
       <Button title="pause" onPress={clear} />
-      <Button title="reset" onPress={reset} />
       <Button title="resume" onPress={resume} />
+      <Button title="reset" onPress={reset} />
     </View>
   )
 }
