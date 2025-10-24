@@ -19,12 +19,13 @@ export function RoutineViewer(routine: Routine) {
           fontSize: 18
         }}
       >Set n of {exercise.sets}</Text>
-      <Text style={{
+      <CountDown style={{
         color: '#2563EB',
         fontWeight: 'bold',
         fontSize: 40
       }}
-      >{ exercise.duration }</Text>
+        duration={exercise.duration ?? 0}
+      ></CountDown>
     </View>)
 }
 
