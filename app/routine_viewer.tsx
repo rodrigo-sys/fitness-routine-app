@@ -27,3 +27,47 @@ export function RoutineViewer(routine: Routine) {
       >{ exercise.duration }</Text>
     </View>)
 }
+
+export function CountDown({ duration, style }: { duration: number, style: StyleProp<TextStyle> }) {
+  const [remaining, setRemaining] = useState(duration);
+  const interval = useRef<number | null>(null);
+
+  useEffect(() => {
+    start()
+    return () => {
+      clear();
+    }
+  }, []);
+
+  function start() {
+    interval.current = setInterval(() => {
+      setRemaining((r) => {
+        if (r <= 0) { clear(); return 0 }
+        return r - 1;
+      })
+    }, 1000)
+  }
+  function clear() {
+    interval.current !== null && clearInterval(interval.current);
+    interval.current = null;
+  }
+  function resume() {
+    if (interval.current === null) {
+      start()
+    }
+  }
+  function reset() {
+    clear();
+    setRemaining(duration)
+    start();
+  }
+
+  return (
+    <View>
+      <Text style={style}>{remaining}</Text>
+      <Button title="pause" onPress={clear} />
+      <Button title="reset" onPress={reset} />
+      <Button title="resume" onPress={resume} />
+    </View>
+  )
+}
