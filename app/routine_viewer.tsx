@@ -6,6 +6,7 @@ export function RoutineViewer(routine: Routine) {
   let exercise = routine.exercises[0];
   return (
     <View style={{
+      alignItems: 'center',
       backgroundColor: 'white',
     }}>
       <Text style={{
@@ -65,10 +66,14 @@ export function CountDown({ duration, style }: { duration: number, style: StyleP
 
   return (
     <View>
-      <Text style={style}>{remaining}</Text>
-      <Button title="pause" onPress={clear} />
-      <Button title="resume" onPress={resume} />
-      <Button title="reset" onPress={reset} />
-    </View>
+      <View style={{ alignItems: 'center' }}>
+        <Text style={style}>{remaining}</Text>
+      </View>
+      <View style={{ flexDirection: 'row' }}>
+        <Button title="pause" onPress={clear} />
+        <Button title="resume" onPress={resume} />
+        <Button title="reset" onPress={reset} />
+      </View>
+    </View >
   )
 }
