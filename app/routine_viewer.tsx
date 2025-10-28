@@ -30,7 +30,7 @@ export function RoutineViewer(routine: Routine) {
     </View>)
 }
 
-export function CountDown({ duration, style }: { duration: number, style: StyleProp<TextStyle> }) {
+export function CountDown({ duration, style, onFinish }: { duration: number, style: StyleProp<TextStyle>, onFinish?: (...args: any) => void }) {
   const [remaining, setRemaining] = useState(duration);
   const interval = useRef<number | null>(null);
 
@@ -44,7 +44,11 @@ export function CountDown({ duration, style }: { duration: number, style: StyleP
   function start() {
     interval.current = setInterval(() => {
       setRemaining((r) => {
-        if (r <= 0) { clear(); return 0 }
+        if (r <= 0) {
+          onFinish?.();
+          clear();
+          return 0
+        }
         return r - 1;
       })
     }, 1000)
