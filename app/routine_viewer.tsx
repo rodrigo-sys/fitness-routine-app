@@ -3,7 +3,9 @@ import { Routine } from './types';
 import { useEffect, useRef, useState } from 'react';
 
 export function RoutineViewer(routine: Routine) {
-  let exercise = routine.exercises[0];
+  const [exerciseIndex, setExerciseIndex] = useState(0);
+  const exercise = routine.exercises[exerciseIndex];
+
   return (
     <View style={{
       alignItems: 'center',
@@ -21,7 +23,7 @@ export function RoutineViewer(routine: Routine) {
         }}
       >Set n of {exercise.sets}</Text>
 
-       {exercise.duration != null ?
+      {exercise.duration != null ?
         <CountDown
           style={{
             color: '#2563EB',
@@ -29,6 +31,7 @@ export function RoutineViewer(routine: Routine) {
             fontSize: 40
           }}
           duration={exercise.duration ?? 0}
+          onFinish={() => { setExerciseIndex(i => i + 1) }}
         /> :
         <Text
           style={{
@@ -48,11 +51,12 @@ export function CountDown({ duration, style, onFinish }: { duration: number, sty
   const interval = useRef<number | null>(null);
 
   useEffect(() => {
+    setRemaining(duration);
     start()
     return () => {
       clear();
     }
-  }, []);
+  }, [duration]);
 
   function start() {
     interval.current = setInterval(() => {
