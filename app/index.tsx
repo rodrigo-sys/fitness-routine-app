@@ -1,4 +1,6 @@
 import { Text, View } from "react-native";
+import { RoutineViewer } from "./routine_viewer";
+import { default_routine } from "./data";
 
 export default function Index() {
   return (
@@ -7,9 +9,10 @@ export default function Index() {
         flex: 1,
         justifyContent: "center",
         alignItems: "center",
+        backgroundColor: '#e5e7eb',
       }}
     >
-      <Text>Edit app/index.tsx to edit this screen.</Text>
+      <RoutineViewer {...default_routine}/>
     </View>
   );
 }
