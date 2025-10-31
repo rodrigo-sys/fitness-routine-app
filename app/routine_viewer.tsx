@@ -6,6 +6,11 @@ export function RoutineViewer(routine: Routine) {
   const [exerciseIndex, setExerciseIndex] = useState(0);
   const exercise = routine.exercises[exerciseIndex];
 
+  const [progress, setProgress] = useState({
+    sets: 0,
+    repetitions: 0
+  })
+
   return (
     <View style={{
       alignItems: 'center',
@@ -21,18 +26,43 @@ export function RoutineViewer(routine: Routine) {
           color: '#4B5563',
           fontSize: 18
         }}
-      >Set n of {exercise.sets}</Text>
+      >Set {progress.sets + 1} of {exercise.sets}</Text>
+
+      <Text
+        style={{
+          color: '#4B5563',
+          fontSize: 18
+        }}
+      >Reps {progress.repetitions + 1} of {exercise.repetitions}</Text>
 
       {exercise.duration != null ?
+
         <CountDown
+          key={`${exerciseIndex}-${progress.sets}-${progress.repetitions}`}
           style={{
             color: '#2563EB',
             fontWeight: 'bold',
             fontSize: 40
           }}
           duration={exercise.duration ?? 0}
-          onFinish={() => { setExerciseIndex(i => i + 1) }}
+          onFinish={() => {
+            if (exercise.repetitions == null) { return }
+
+            if (progress.repetitions < exercise.repetitions - 1) {
+              setProgress(p => ({ ...p, repetitions: p.repetitions + 1 }));
+            } else {
+              if (progress.sets < exercise.sets - 1) {
+                setProgress(p => ({ repetitions: 0, sets: p.sets + 1 }))
+              }
+              else {
+                setProgress({ sets: 0, repetitions: 0 });
+                setExerciseIndex(i => i + 1)
+              }
+            }
+
+          }}
         /> :
+
         <Text
           style={{
             color: '#2563EB',
@@ -40,6 +70,7 @@ export function RoutineViewer(routine: Routine) {
             fontSize: 40
           }}
         >{exercise.repetitions}</Text>
+
       }
 
 
