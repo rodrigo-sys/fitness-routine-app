@@ -35,6 +35,16 @@ export function RoutineViewer(routine: Routine) {
       setProgress(p => ({ ...p, repetitions: p.repetitions - 1 }));
     }
   }
+
+  function incrementSet() {
+    if (progress.sets < exercise.sets - 1) {
+      setProgress(p => ({ repetitions: 0, sets: p.sets + 1 }))
+    } else {
+      setProgress(p => ({ repetitions: 0, sets: 0 }))
+      setExerciseIndex(i => i + 1)
+    }
+  }
+
   return (
     <View style={{
       alignItems: 'center',
@@ -88,7 +98,7 @@ export function RoutineViewer(routine: Routine) {
 
       }
 
-
+      <Button title="complete set" onPress={incrementSet} />
     </View>)
 }
 
