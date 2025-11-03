@@ -11,6 +11,22 @@ export function RoutineViewer(routine: Routine) {
     repetitions: 0
   })
 
+  function incrementRep() {
+    if (exercise.repetitions == null) { return }
+
+    if (progress.repetitions < exercise.repetitions - 1) {
+      setProgress(p => ({ ...p, repetitions: p.repetitions + 1 }));
+    } else {
+      if (progress.sets < exercise.sets - 1) {
+        setProgress(p => ({ repetitions: 0, sets: p.sets + 1 }))
+      }
+      else {
+        setProgress({ sets: 0, repetitions: 0 });
+        setExerciseIndex(i => i + 1)
+      }
+    }
+  }
+
   return (
     <View style={{
       alignItems: 'center',
@@ -45,22 +61,7 @@ export function RoutineViewer(routine: Routine) {
             fontSize: 40
           }}
           duration={exercise.duration ?? 0}
-          onFinish={() => {
-            if (exercise.repetitions == null) { return }
-
-            if (progress.repetitions < exercise.repetitions - 1) {
-              setProgress(p => ({ ...p, repetitions: p.repetitions + 1 }));
-            } else {
-              if (progress.sets < exercise.sets - 1) {
-                setProgress(p => ({ repetitions: 0, sets: p.sets + 1 }))
-              }
-              else {
-                setProgress({ sets: 0, repetitions: 0 });
-                setExerciseIndex(i => i + 1)
-              }
-            }
-
-          }}
+          onFinish={incrementRep}
         /> :
 
         <Text
