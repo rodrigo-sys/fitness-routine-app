@@ -27,6 +27,14 @@ export function RoutineViewer(routine: Routine) {
     }
   }
 
+
+  function decrementRep() {
+    if (exercise.repetitions == null) { return }
+
+    if (progress.repetitions > 0) {
+      setProgress(p => ({ ...p, repetitions: p.repetitions - 1 }));
+    }
+  }
   return (
     <View style={{
       alignItems: 'center',
@@ -64,13 +72,19 @@ export function RoutineViewer(routine: Routine) {
           onFinish={incrementRep}
         /> :
 
-        <Text
-          style={{
-            color: '#2563EB',
-            fontWeight: 'bold',
-            fontSize: 40
-          }}
-        >{exercise.repetitions}</Text>
+        <>
+          <Text
+            style={{
+              color: '#2563EB',
+              fontWeight: 'bold',
+              fontSize: 40
+            }}
+          >{exercise.repetitions}</Text>
+          <View style={{ flexDirection: 'row', gap: 10, marginBottom: 3 }}>
+            <Button title="-" onPress={decrementRep} />
+            <Button title="+" onPress={incrementRep} />
+          </View>
+        </>
 
       }
 
