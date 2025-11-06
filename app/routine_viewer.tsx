@@ -138,7 +138,6 @@ export function CountDown({ duration, style, onFinish }: { duration: number, sty
   function reset() {
     clear();
     setRemaining(duration)
-    start();
   }
 
   return (
