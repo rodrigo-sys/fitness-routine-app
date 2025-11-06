@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 export function RoutineViewer(routine: Routine) {
   const [exerciseIndex, setExerciseIndex] = useState(0);
   const exercise = routine.exercises[exerciseIndex];
+  const [countdownAutoStart, setCountdownAutoStart] = useState(false)
 
   const [progress, setProgress] = useState({
     sets: 0,
@@ -15,10 +16,12 @@ export function RoutineViewer(routine: Routine) {
     if (exercise.repetitions == null) { return }
 
     if (progress.repetitions < exercise.repetitions - 1) {
-      setProgress(p => ({ ...p, repetitions: p.repetitions + 1 }));
+       setProgress(p => ({ ...p, repetitions: p.repetitions + 1 }));
+       setCountdownAutoStart(true)
     } else {
       if (progress.sets < exercise.sets - 1) {
-        setProgress(p => ({ repetitions: 0, sets: p.sets + 1 }))
+         setProgress(p => ({ repetitions: 0, sets: p.sets + 1 }))
+         setCountdownAutoStart(false)
       }
       else {
         setProgress({ sets: 0, repetitions: 0 });
@@ -26,7 +29,6 @@ export function RoutineViewer(routine: Routine) {
       }
     }
   }
-
 
   function decrementRep() {
     if (exercise.repetitions == null) { return }
@@ -38,9 +40,11 @@ export function RoutineViewer(routine: Routine) {
 
   function incrementSet() {
     if (progress.sets < exercise.sets - 1) {
-      setProgress(p => ({ repetitions: 0, sets: p.sets + 1 }))
+       setProgress(p => ({ repetitions: 0, sets: p.sets + 1 }))
+       setCountdownAutoStart(false)
     } else {
-      setProgress(p => ({ repetitions: 0, sets: 0 }))
+       setProgress(p => ({ repetitions: 0, sets: 0 }))
+       setCountdownAutoStart(false)
       setExerciseIndex(i => i + 1)
     }
   }
@@ -80,6 +84,7 @@ export function RoutineViewer(routine: Routine) {
           }}
           duration={exercise.duration ?? 0}
           onFinish={incrementRep}
+           autoStart={countdownAutoStart}
         /> :
 
         <>
@@ -102,16 +107,20 @@ export function RoutineViewer(routine: Routine) {
     </View>)
 }
 
-export function CountDown({ duration, style, onFinish }: { duration: number, style: StyleProp<TextStyle>, onFinish?: (...args: any) => void }) {
+export function CountDown({ duration, style, onFinish, autoStart }:
+  {
+    duration: number,
+    style: StyleProp<TextStyle>,
+    onFinish?: (...args: any) => void,
+    autoStart?: boolean
+  }) {
   const [remaining, setRemaining] = useState(duration);
   const interval = useRef<number | null>(null);
 
   useEffect(() => {
     setRemaining(duration);
-    start()
-    return () => {
-      clear();
-    }
+    if (autoStart) start()
+    return clear;
   }, [duration]);
 
   function start() {
