@@ -1,6 +1,6 @@
 import { View, TextInput, StyleSheet, Button } from "react-native";
 import { Exercise, Routine } from "./types";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const styles = StyleSheet.create({
   input: {
@@ -11,11 +11,35 @@ const styles = StyleSheet.create({
   },
 });
 
-function ExerciseForm({ onSubmit }: { onSubmit: (exercise: Exercise, ...args: any) => void | any }) {
+function ExerciseForm({ onSubmit, submit }: { onSubmit: (exercise: Exercise, ...args: any) => void | any, submit: boolean }) {
   const [name, setName] = useState('');
   const [sets, setSets] = useState('');
   const [repetitions, setRepetitions] = useState('');
   const [duration, setDuration] = useState('');
+
+
+  const clearForm = () => {
+    setName('')
+    setSets('')
+    setRepetitions('')
+    setDuration('')
+  }
+  const createExercise = () => (
+    /* creates exercise with the form values */
+    {
+      name,
+      sets: sets ? Number(sets) : 1,
+      repetitions: repetitions ? Number(repetitions) : 1,
+      duration: duration ? Number(duration) : undefined
+    })
+
+  useEffect(() => {
+    if (submit == true) {
+      const exercise = createExercise()
+      onSubmit(exercise);
+      clearForm();
+    }
+  }, [submit])
 
   return (
     <View>
@@ -42,31 +66,31 @@ function ExerciseForm({ onSubmit }: { onSubmit: (exercise: Exercise, ...args: an
         onChangeText={setDuration}
       />
 
-      <Button title='save' onPress={
-
-        () => {
-
-          onSubmit({
-            name,
-            sets: sets ? Number(sets) : 1,
-            repetitions: repetitions ? Number(repetitions) : 1,
-            duration: duration ? Number(duration) : undefined
-          })
-
-        }
-
-      } />
-
     </View>
   )
 }
 
+
 export function RoutineForm() {
-  const [exercise, setExercise] = useState({} as Exercise);
-  (globalThis as any).exercise = exercise;
+  const [exercises, setExercises] = useState([] as Exercise[]);
+
+
+  const [submitExercise, setSubmitExercise] = useState(false);
+
+  function onExerciseSubmit(new_exercise: Exercise) {
+    // update exercises array
+    setExercises((exs) => [...exs, new_exercise]);
+    // reset submit state
+    setSubmitExercise(false);
+  }
+
 
   return (
+
     <View>
-      <ExerciseForm onSubmit={(new_exercise: Exercise) => setExercise(new_exercise)} />
+
+      <ExerciseForm onSubmit={onExerciseSubmit} submit={submitExercise} />
+      <Button title='add another' onPress={() => setSubmitExercise(true)} />
+
     </View>)
 }
