@@ -11,7 +11,6 @@ const styles = StyleSheet.create({
   },
 });
 
-export function RoutineForm() {
 function ExerciseForm({ onSubmit }: { onSubmit: (exercise: Exercise, ...args: any) => void | any }) {
   const [name, setName] = useState('');
   const [sets, setSets] = useState('');
@@ -49,9 +48,9 @@ function ExerciseForm({ onSubmit }: { onSubmit: (exercise: Exercise, ...args: an
 
           onSubmit({
             name,
-            sets: Number(sets),
-            repetitions: Number(repetitions),
-            duration: duration == '' ? undefined : Number(duration)
+            sets: sets ? Number(sets) : 1,
+            repetitions: repetitions ? Number(repetitions) : 1,
+            duration: duration ? Number(duration) : undefined
           })
 
         }
