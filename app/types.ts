@@ -5,7 +5,12 @@ export type Exercise = {
   duration?: number;
 };
 
-export type Routine = {
+export type RoutineDetails = {
   name: string;
+  description?: string;
+};
+
+export type Routine = RoutineDetails & {
   exercises: Exercise[];
 };
+

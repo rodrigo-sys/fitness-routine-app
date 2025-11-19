@@ -1,6 +1,6 @@
 import { View, TextInput, StyleSheet, Button } from "react-native";
-import { Exercise, Routine } from "./types";
-import { useEffect, useState } from "react";
+import { Exercise, Routine, RoutineDetails } from "./types";
+import React, { useEffect, useState } from "react";
 
 const styles = StyleSheet.create({
   input: {
@@ -69,13 +69,53 @@ function ExerciseForm({ onSubmit, submit }: { onSubmit: (exercise: Exercise, ...
     </View>
   )
 }
-
+function RoutineDetailsForm({ onSubmit, submit }: { onSubmit: (routineDetails: RoutineDetails, ...args: any) => void | any, submit: boolean }) {
+  const [name, setName] = useState('');
+  const [description, setDescription] = useState('');
+  const clearForm = () => {
+    setName('')
+    setDescription('')
+  }
+  const createRoutineDetails = () => ({
+    name,
+    description
+  })
+  useEffect(() => {
+    if (submit == true) {
+      const routineDetails = createRoutineDetails()
+      onSubmit(routineDetails);
+      clearForm();
+    }
+  }, [submit])
+  return (
+    <View>
+      <TextInput
+        style={styles.input}
+        placeholderTextColor='gray'
+        placeholder='name*'
+        value={name}
+        onChangeText={setName}
+      />
+      <TextInput
+        style={styles.input}
+        placeholderTextColor='gray'
+        placeholder='description (optional)'
+        value={description}
+        onChangeText={setDescription}
+      />
+    </View>
+  )
+}
 
 export function RoutineForm() {
   const [exercises, setExercises] = useState([] as Exercise[]);
+  (globalThis as any).exercises = exercises;
+
+  const [routineDetails, setRoutineDetails] = useState({} as RoutineDetails);
 
 
   const [submitExercise, setSubmitExercise] = useState(false);
+  const [submitRoutineDetails, setSubmitRoutineDetails] = useState(false);
 
   function onExerciseSubmit(new_exercise: Exercise) {
     // update exercises array
@@ -84,13 +124,42 @@ export function RoutineForm() {
     setSubmitExercise(false);
   }
 
+  function onRoutineDetailsSubmit(routineDetails: RoutineDetails) {
+    // update routine details
+    setRoutineDetails(routineDetails);
+    // reset submit state
+    setSubmitRoutineDetails(false);
+
+  }
+
+  const [showRoutineDetailsForm, setShowRoutineDetailsForm] = useState(false)
+  const [showExerciseForm, setShowExerciseForm] = useState(true)
 
   return (
 
     <View>
 
-      <ExerciseForm onSubmit={onExerciseSubmit} submit={submitExercise} />
-      <Button title='add another' onPress={() => setSubmitExercise(true)} />
+      {
+        showExerciseForm &&
+        <>
+          <ExerciseForm onSubmit={onExerciseSubmit} submit={submitExercise} />
+          <Button title='add another exercise' onPress={() => setSubmitExercise(true)} />
+          <Button title='finish' onPress={() => {
+            setShowRoutineDetailsForm(true)
+            setShowExerciseForm(false)
+          }} />
+        </>
+      }
 
-    </View>)
+      {
+        showRoutineDetailsForm &&
+        <>
+          <RoutineDetailsForm onSubmit={onRoutineDetailsSubmit} submit={submitRoutineDetails} />
+          <Button title='save' onPress={() => setSubmitRoutineDetails(true)} />
+        </>
+      }
+
+    </View>
+
+  )
 }
