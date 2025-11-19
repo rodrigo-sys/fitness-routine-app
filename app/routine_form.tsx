@@ -1,6 +1,7 @@
 import { View, TextInput, StyleSheet, Button } from "react-native";
 import { Exercise, Routine, RoutineDetails } from "./types";
 import React, { useEffect, useState } from "react";
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const styles = StyleSheet.create({
   input: {
@@ -69,9 +70,11 @@ function ExerciseForm({ onSubmit, submit }: { onSubmit: (exercise: Exercise, ...
     </View>
   )
 }
+
 function RoutineDetailsForm({ onSubmit, submit }: { onSubmit: (routineDetails: RoutineDetails, ...args: any) => void | any, submit: boolean }) {
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
+
   const clearForm = () => {
     setName('')
     setDescription('')
@@ -80,6 +83,7 @@ function RoutineDetailsForm({ onSubmit, submit }: { onSubmit: (routineDetails: R
     name,
     description
   })
+
   useEffect(() => {
     if (submit == true) {
       const routineDetails = createRoutineDetails()
@@ -87,6 +91,7 @@ function RoutineDetailsForm({ onSubmit, submit }: { onSubmit: (routineDetails: R
       clearForm();
     }
   }, [submit])
+
   return (
     <View>
       <TextInput
@@ -125,11 +130,25 @@ export function RoutineForm() {
   }
 
   function onRoutineDetailsSubmit(routineDetails: RoutineDetails) {
+  async function saveRoutine(routine: Routine) {
+    try {
+      const routines = await AsyncStorage.getItem('routines') || '[]';
+      AsyncStorage.setItem('routines',
+        JSON.stringify([...JSON.parse(routines), routine])
+      );
+    } catch (e) {
+      console.log('Error saving routine', e)
+    }
+  }
+
+  async function onRoutineDetailsSubmit(routineDetails: RoutineDetails) {
     // update routine details
     setRoutineDetails(routineDetails);
     // reset submit state
     setSubmitRoutineDetails(false);
 
+    const routine: Routine = { ...routineDetails, exercises };
+    saveRoutine(routine)
   }
 
   const [showRoutineDetailsForm, setShowRoutineDetailsForm] = useState(false)
