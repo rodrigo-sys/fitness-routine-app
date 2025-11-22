@@ -1,18 +1,23 @@
-import { Text, View } from "react-native";
-import { RoutineViewer } from "./routine_viewer";
-import { default_routine } from "./data";
+import { useEffect, useState } from "react";
+import { Routine } from "./types";
+import { Pressable, Text, View } from 'react-native';
+import { router } from "expo-router";
+import { getRoutines } from "@/src/utils/utils";
 
 export default function Index() {
+  const [routines, setRoutines] = useState([{}] as Routine[])
+
+  useEffect(() => {
+    (async () => { setRoutines(await getRoutines()) })();
+  }, []);
+
   return (
-    <View
-      style={{
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center",
-        backgroundColor: '#e5e7eb',
-      }}
-    >
-      <RoutineViewer {...default_routine}/>
+    <View>
+      {routines.map((r, i) => <Pressable onPress={() => router.navigate(`/routines/${i}`)}>
+        <Text>
+          {r.name}
+        </Text>
+      </Pressable>)}
     </View>
   );
 }
