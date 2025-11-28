@@ -33,8 +33,8 @@ export default function Index() {
     <View>
 
       {
-        routines.map((r, i) =>
-          <Pressable onPress={() => router.navigate(`/routines/${i}`)}>
+        routines != null && routines.map((r, i) =>
+          <Pressable key={i} onPress={() => router.navigate(`/routines/${i}`)}>
             <RoutineCard  {...r} />
           </Pressable>
         )
