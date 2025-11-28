@@ -5,6 +5,23 @@ import { router } from "expo-router";
 import { Ionicons } from '@expo/vector-icons';
 import { getRoutines } from "@/src/utils/utils";
 
+function RoutineCard(routine: Routine) {
+  return (
+    <View style={{
+      backgroundColor: 'rgb(34, 197, 94)',
+      padding: 15,
+      marginBottom: 10,
+    }}>
+      <Text style={{
+        fontFamily: 'system-ui',
+        fontSize: 20,
+        fontWeight: 600,
+        color: "rgb(17, 24, 39)",
+      }}> {routine.name}</Text>
+    </View>
+  )
+}
+
 export default function Index() {
   const [routines, setRoutines] = useState([{}] as Routine[])
 
@@ -14,12 +31,15 @@ export default function Index() {
 
   return (
     <View>
-      {routines.map((r, i) => <Pressable onPress={() => router.navigate(`/routines/${i}`)}>
-        <Text>
-          {r.name}
-        </Text>
-      </Pressable>)}
-      <Button title='add new routine' onPress={() => router.navigate(`/routines/new`)} />
+
+      {
+        routines.map((r, i) =>
+          <Pressable onPress={() => router.navigate(`/routines/${i}`)}>
+            <RoutineCard  {...r} />
+          </Pressable>
+        )
+      }
+
       <Pressable
         style={({ pressed }) => ({
           backgroundColor: pressed ? '#2563EB' : '#3B82F6',
