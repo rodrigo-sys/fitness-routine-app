@@ -131,7 +131,24 @@ export function RoutineViewer(routine: Routine) {
 
       }
 
-      <Button title="complete set" onPress={incrementSet} />
+      <Pressable
+        style={{
+          ...styles.appButton,
+          width: '55%',
+          justifyContent: 'center',
+          borderRadius: 5
+        }}
+        onPress={incrementSet}>
+        <Text style={{
+          ...styles.appText,
+          margin: 0,
+          fontSize: 18,
+          fontWeight: 500,
+        }}>
+          complete set
+        </Text>
+      </Pressable>
+
     </View>)
 }
 
