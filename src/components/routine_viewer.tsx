@@ -84,7 +84,8 @@ export function RoutineViewer(routine: Routine) {
       <Text style={{
         color: '#111827',
         fontWeight: 'bold',
-        fontSize: 24
+        fontSize: 24,
+        marginBottom: 6,
       }}>{exercise.name}</Text>
       <Text
         style={{
