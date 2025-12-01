@@ -181,10 +181,10 @@ export function CountDown({ duration, style, onFinish, autoStart }:
       <View style={{ alignItems: 'center' }}>
         <Text style={style}>{remaining}</Text>
       </View>
-      <View style={{ flexDirection: 'row' }}>
-        <Button title="pause" onPress={clear} />
-        <Button title="resume" onPress={resume} />
-        <Button title="reset" onPress={reset} />
+      <View style={{ flexDirection: 'row', marginBottom: 10 }}>
+        <AppButton icon="pause" onPress={clear} />
+        <AppButton icon="play" onPress={resume} />
+        <AppButton icon="refresh" onPress={reset} />
       </View>
     </View >
   )
