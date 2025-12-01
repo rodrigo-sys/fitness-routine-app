@@ -1,4 +1,4 @@
-import { View, Text, Button, StyleProp, TextStyle, StyleSheet } from 'react-native';
+import { View, Text, Button, StyleProp, TextStyle, StyleSheet, Pressable, PressableProps } from 'react-native';
 import { useEffect, useRef, useState } from 'react';
 import { Routine } from '@/src/types';
 import { Ionicons } from '@expo/vector-icons';
