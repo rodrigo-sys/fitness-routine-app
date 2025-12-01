@@ -1,6 +1,14 @@
-import { View, Text, Button, StyleProp, TextStyle } from 'react-native';
+import { View, Text, Button, StyleProp, TextStyle, StyleSheet } from 'react-native';
 import { useEffect, useRef, useState } from 'react';
 import { Routine } from '@/src/types';
+
+const styles = StyleSheet.create({
+  routineViewerView: {
+    backgroundColor: 'white',
+    alignItems: 'center',
+    marginTop: 150,
+  }
+})
 
 export function RoutineViewer(routine: Routine) {
   const [exerciseIndex, setExerciseIndex] = useState(0);
@@ -16,12 +24,12 @@ export function RoutineViewer(routine: Routine) {
     if (exercise.repetitions == null) { return }
 
     if (progress.repetitions < exercise.repetitions - 1) {
-       setProgress(p => ({ ...p, repetitions: p.repetitions + 1 }));
-       setCountdownAutoStart(true)
+      setProgress(p => ({ ...p, repetitions: p.repetitions + 1 }));
+      setCountdownAutoStart(true)
     } else {
       if (progress.sets < exercise.sets - 1) {
-         setProgress(p => ({ repetitions: 0, sets: p.sets + 1 }))
-         setCountdownAutoStart(false)
+        setProgress(p => ({ repetitions: 0, sets: p.sets + 1 }))
+        setCountdownAutoStart(false)
       }
       else {
         setProgress({ sets: 0, repetitions: 0 });
@@ -40,20 +48,17 @@ export function RoutineViewer(routine: Routine) {
 
   function incrementSet() {
     if (progress.sets < exercise.sets - 1) {
-       setProgress(p => ({ repetitions: 0, sets: p.sets + 1 }))
-       setCountdownAutoStart(false)
+      setProgress(p => ({ repetitions: 0, sets: p.sets + 1 }))
+      setCountdownAutoStart(false)
     } else {
-       setProgress(p => ({ repetitions: 0, sets: 0 }))
-       setCountdownAutoStart(false)
+      setProgress(p => ({ repetitions: 0, sets: 0 }))
+      setCountdownAutoStart(false)
       setExerciseIndex(i => i + 1)
     }
   }
 
   return (
-    <View style={{
-      alignItems: 'center',
-      backgroundColor: 'white',
-    }}>
+    <View style={styles.routineViewerView}>
       <Text style={{
         color: '#111827',
         fontWeight: 'bold',
@@ -84,7 +89,7 @@ export function RoutineViewer(routine: Routine) {
           }}
           duration={exercise.duration ?? 0}
           onFinish={incrementRep}
-           autoStart={countdownAutoStart}
+          autoStart={countdownAutoStart}
         /> :
 
         <>
