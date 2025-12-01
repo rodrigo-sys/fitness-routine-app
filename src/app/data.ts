@@ -1,4 +1,4 @@
-import { Routine } from "./types";
+import { Routine } from "@/src/types";
 
 export const default_routine: Routine = {
   name: "indoor",

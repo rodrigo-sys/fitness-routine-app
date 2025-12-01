@@ -1,6 +1,6 @@
 import { View, Text, Button, StyleProp, TextStyle } from 'react-native';
-import { Routine } from './types';
 import { useEffect, useRef, useState } from 'react';
+import { Routine } from '@/src/types';
 
 export function RoutineViewer(routine: Routine) {
   const [exerciseIndex, setExerciseIndex] = useState(0);
