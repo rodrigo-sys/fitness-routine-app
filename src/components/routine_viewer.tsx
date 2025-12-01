@@ -1,14 +1,36 @@
 import { View, Text, Button, StyleProp, TextStyle, StyleSheet } from 'react-native';
 import { useEffect, useRef, useState } from 'react';
 import { Routine } from '@/src/types';
+import { Ionicons } from '@expo/vector-icons';
 
 const styles = StyleSheet.create({
   routineViewerView: {
     backgroundColor: 'white',
     alignItems: 'center',
     marginTop: 150,
+  },
+  appButton: {
+    backgroundColor: '#3B82F6',
+    padding: 10,
+    flexDirection: 'row'
+  },
+  appText: {
+    marginLeft: 2,
+    color: 'white',
+    fontWeight: 500,
+    fontSize: 17,
   }
 })
+
+type AppButtonProps = { text?: string, icon?: keyof typeof Ionicons.glyphMap } & PressableProps;
+function AppButton({ text, icon, ...props }: AppButtonProps) {
+  return (
+    <Pressable style={styles.appButton} {...props}>
+      {(icon && <Ionicons color='white' name={icon} size={20} />)}
+      <Text style={styles.appText}>{text}</Text>
+    </Pressable>
+  )
+}
 
 export function RoutineViewer(routine: Routine) {
   const [exerciseIndex, setExerciseIndex] = useState(0);
