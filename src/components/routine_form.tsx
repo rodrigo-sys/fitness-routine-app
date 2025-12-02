@@ -1,15 +1,21 @@
-import { View, TextInput, StyleSheet, Button } from "react-native";
-import { Exercise, Routine, RoutineDetails } from "./types";
+import { View, TextInput, StyleSheet } from "react-native";
+import { Exercise, Routine, RoutineDetails } from "../types";
 import React, { useEffect, useState } from "react";
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import AppButton from "./app_button";
 
 const styles = StyleSheet.create({
   input: {
-    height: 40,
-    margin: 12,
+    height: 44,
+    marginBottom: 12,
+    marginHorizontal: 0,
+    padding: 14,
+    fontSize: 18,
+    fontWeight: '500',
+    fontFamily: 'system-ui',
     borderWidth: 1,
-    padding: 10,
+    borderColor: 'rgba(217, 119, 6, 0.3)',
+    borderRadius: 8,
   },
 });
 
@@ -19,6 +25,7 @@ function ExerciseForm({ onSubmit, submit }: { onSubmit: (exercise: Exercise, ...
   const [repetitions, setRepetitions] = useState('');
   const [duration, setDuration] = useState('');
 
+  (globalThis as any).submit = submit;
 
   const clearForm = () => {
     setName('')
@@ -44,25 +51,26 @@ function ExerciseForm({ onSubmit, submit }: { onSubmit: (exercise: Exercise, ...
   }, [submit])
 
   return (
-    <View>
+    <View style={{ padding: 16 }}>
 
       <TextInput
-        style={styles.input} placeholderTextColor='gray'
+        style={styles.input}
+        placeholderTextColor='#666666'
         placeholder='name*'
         value={name}
         onChangeText={setName}
       />
-      <TextInput style={styles.input} placeholderTextColor='gray'
+      <TextInput style={styles.input} placeholderTextColor='#666666'
         placeholder='sets (1)'
         value={sets}
         onChangeText={setSets}
       />
-      <TextInput style={styles.input} placeholderTextColor='gray'
+      <TextInput style={styles.input} placeholderTextColor='#666666'
         placeholder='repetitions (1)'
         value={repetitions}
         onChangeText={setRepetitions}
       />
-      <TextInput style={styles.input} placeholderTextColor='gray'
+      <TextInput style={styles.input} placeholderTextColor='#666666'
         placeholder='duration (let it empty if does not apply)'
         value={duration}
         onChangeText={setDuration}
@@ -97,14 +105,14 @@ function RoutineDetailsForm({ onSubmit, submit }: { onSubmit: (routineDetails: R
     <View>
       <TextInput
         style={styles.input}
-        placeholderTextColor='gray'
+        placeholderTextColor='#666666'
         placeholder='name*'
         value={name}
         onChangeText={setName}
       />
       <TextInput
         style={styles.input}
-        placeholderTextColor='gray'
+        placeholderTextColor='#666666'
         placeholder='description (optional)'
         value={description}
         onChangeText={setDescription}
