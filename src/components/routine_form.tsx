@@ -2,6 +2,7 @@ import { View, TextInput, StyleSheet, Button } from "react-native";
 import { Exercise, Routine, RoutineDetails } from "./types";
 import React, { useEffect, useState } from "react";
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import AppButton from "./app_button";
 
 const styles = StyleSheet.create({
   input: {
@@ -155,18 +156,27 @@ export function RoutineForm() {
   const [showExerciseForm, setShowExerciseForm] = useState(true)
 
   return (
-
-    <View>
+    <View >
 
       {
         showExerciseForm &&
         <>
           <ExerciseForm onSubmit={onExerciseSubmit} submit={submitExercise} />
-          <Button title='add another exercise' onPress={() => setSubmitExercise(true)} />
-          <Button title='finish' onPress={() => {
-            setShowRoutineDetailsForm(true)
-            setShowExerciseForm(false)
-          }} />
+          <AppButton
+            text="add another exercise"
+            style={{ padding: 14, alignItems: 'center', justifyContent: 'center', borderRadius: 0, marginBottom: 12 }}
+            textStyle={{ fontSize: 18, fontWeight: '600' }}
+            onPress={() => setSubmitExercise(true)}
+          />
+          <AppButton
+            text="finish"
+            style={{ padding: 14, alignItems: 'center', justifyContent: 'center', borderRadius: 0 }}
+            textStyle={{ fontSize: 18, fontWeight: '600' }}
+            onPress={() => {
+              setShowRoutineDetailsForm(true);
+              setShowExerciseForm(false);
+            }}
+          />
         </>
       }
 
@@ -174,7 +184,14 @@ export function RoutineForm() {
         showRoutineDetailsForm &&
         <>
           <RoutineDetailsForm onSubmit={onRoutineDetailsSubmit} submit={submitRoutineDetails} />
-          <Button title='save' onPress={() => setSubmitRoutineDetails(true)} />
+          <View style={{ marginHorizontal: -16 }}>
+            <AppButton
+              text="save"
+              style={{ padding: 14, alignItems: 'center', justifyContent: 'center', borderRadius: 0 }}
+              textStyle={{ fontSize: 18, fontWeight: '600' }}
+              onPress={() => setSubmitRoutineDetails(true)}
+            />
+          </View>
         </>
       }
 
