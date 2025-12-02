@@ -124,8 +124,8 @@ export function RoutineViewer(routine: Routine) {
             }}
           >{exercise.repetitions}</Text>
           <View style={{ flexDirection: 'row', gap: 10, marginBottom: 3 }}>
-            <Button title="-" onPress={decrementRep} />
-            <Button title="+" onPress={incrementRep} />
+            <AppButton icon="remove-outline" onPress={decrementRep} />
+            <AppButton icon="add" onPress={incrementRep} />
           </View>
         </>
 
