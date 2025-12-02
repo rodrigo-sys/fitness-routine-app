@@ -1,7 +1,7 @@
-import { View, Text, Button, StyleProp, TextStyle, StyleSheet, Pressable, PressableProps } from 'react-native';
+import { View, Text, StyleProp, TextStyle, StyleSheet } from 'react-native';
 import { useEffect, useRef, useState } from 'react';
 import { Routine } from '@/src/types';
-import { Ionicons } from '@expo/vector-icons';
+import AppButton from './app_button';
 
 const styles = StyleSheet.create({
   routineViewerView: {
@@ -9,28 +9,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: 150,
   },
-  appButton: {
-    backgroundColor: '#3B82F6',
-    padding: 10,
-    flexDirection: 'row'
-  },
-  appText: {
-    marginLeft: 2,
-    color: 'white',
-    fontWeight: 500,
-    fontSize: 17,
-  }
 })
-
-type AppButtonProps = { text?: string, icon?: keyof typeof Ionicons.glyphMap } & PressableProps;
-function AppButton({ text, icon, ...props }: AppButtonProps) {
-  return (
-    <Pressable style={styles.appButton} {...props}>
-      {(icon && <Ionicons color='white' name={icon} size={20} />)}
-      <Text style={styles.appText}>{text}</Text>
-    </Pressable>
-  )
-}
 
 export function RoutineViewer(routine: Routine) {
   const [exerciseIndex, setExerciseIndex] = useState(0);
@@ -131,23 +110,19 @@ export function RoutineViewer(routine: Routine) {
 
       }
 
-      <Pressable
+      <AppButton
+        text="complete set"
         style={{
-          ...styles.appButton,
           width: '55%',
           justifyContent: 'center',
           borderRadius: 5
         }}
-        onPress={incrementSet}>
-        <Text style={{
-          ...styles.appText,
-          margin: 0,
+        textStyle={{
           fontSize: 18,
           fontWeight: 500,
-        }}>
-          complete set
-        </Text>
-      </Pressable>
+        }}
+        onPress={incrementSet}
+      />
 
     </View>)
 }
