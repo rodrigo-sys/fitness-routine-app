@@ -1,7 +1,7 @@
 import { useLocalSearchParams } from "expo-router";
 import { View } from "react-native";
 import { getRoutines } from "@/src/utils/utils";
-import { Routine } from "../types";
+import { Routine } from "@/src/types";
 import { RoutineViewer } from "@/src/components/routine_viewer";
 import { useEffect, useState } from "react";
 

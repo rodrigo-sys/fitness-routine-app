@@ -1,3 +1,5 @@
-import RoutineForm from "@/src/components/routine_form";
+import { RoutineForm } from "@/src/components/routine_form";
 
-export default RoutineForm;
+export default function NewRoutineScreen() {
+  return <RoutineForm />;
+}

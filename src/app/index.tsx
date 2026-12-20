@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Routine } from "./types";
+import { Routine } from "@/src/types";
 import { Pressable, Text, View } from 'react-native';
 import { router } from "expo-router";
 import { Ionicons } from '@expo/vector-icons';

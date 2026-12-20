@@ -138,11 +138,11 @@ export function RoutineForm() {
     setSubmitExercise(false);
   }
 
-  function onRoutineDetailsSubmit(routineDetails: RoutineDetails) {
   async function saveRoutine(routine: Routine) {
     try {
       const routines = await AsyncStorage.getItem('routines') || '[]';
-      AsyncStorage.setItem('routines',
+      await AsyncStorage.setItem(
+        'routines',
         JSON.stringify([...JSON.parse(routines), routine])
       );
     } catch (e) {
@@ -157,7 +157,7 @@ export function RoutineForm() {
     setSubmitRoutineDetails(false);
 
     const routine: Routine = { ...routineDetails, exercises };
-    saveRoutine(routine)
+    await saveRoutine(routine)
   }
 
   const [showRoutineDetailsForm, setShowRoutineDetailsForm] = useState(false)
