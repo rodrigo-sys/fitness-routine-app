@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { Exercise, Routine, RoutineDetails } from "../types";
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
@@ -24,6 +24,9 @@ function ExerciseForm({ onAdd }: { onAdd: (exercise: Exercise) => void }) {
   const [repetitions, setRepetitions] = useState("");
   const [duration, setDuration] = useState("");
   const [error, setError] = useState("");
+  const setsRef = useRef<TextInput>(null);
+  const repsRef = useRef<TextInput>(null);
+  const durationRef = useRef<TextInput>(null);
 
   function submit() {
     const trimmed = name.trim();
@@ -57,38 +60,52 @@ function ExerciseForm({ onAdd }: { onAdd: (exercise: Exercise) => void }) {
             setName(v);
             if (error) setError("");
           }}
+          returnKeyType="next"
+          submitBehavior="submit"
+          onSubmitEditing={() => setsRef.current?.focus()}
         />
       </Field>
       <View style={styles.row}>
         <Field label="Sets" style={styles.half}>
           <TextInput
+            ref={setsRef}
             style={styles.input}
             placeholderTextColor={colors.inkSoft}
             placeholder="1"
             value={sets}
             onChangeText={setSets}
             keyboardType="number-pad"
+            returnKeyType="next"
+            submitBehavior="submit"
+            onSubmitEditing={() => repsRef.current?.focus()}
           />
         </Field>
         <Field label="Reps" style={styles.half}>
           <TextInput
+            ref={repsRef}
             style={styles.input}
             placeholderTextColor={colors.inkSoft}
             placeholder="10"
             value={repetitions}
             onChangeText={setRepetitions}
             keyboardType="number-pad"
+            returnKeyType="next"
+            submitBehavior="submit"
+            onSubmitEditing={() => durationRef.current?.focus()}
           />
         </Field>
       </View>
       <Field label="Duration (seconds)" hint="Optional. Use for timed exercises like planks.">
         <TextInput
+          ref={durationRef}
           style={styles.input}
           placeholderTextColor={colors.inkSoft}
           placeholder="30"
           value={duration}
           onChangeText={setDuration}
           keyboardType="number-pad"
+          returnKeyType="done"
+          onSubmitEditing={submit}
         />
       </Field>
       {error ? <Text style={styles.error}>{error}</Text> : null}
@@ -129,6 +146,7 @@ export function RoutineForm() {
   const [stage, setStage] = useState<"exercises" | "details">("exercises");
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
+  const descriptionRef = useRef<TextInput>(null);
 
   function addExercise(exercise: Exercise) {
     setExercises((exs) => [...exs, exercise]);
@@ -228,10 +246,14 @@ export function RoutineForm() {
                 setName(v);
                 if (error) setError("");
               }}
+              returnKeyType="next"
+              submitBehavior="submit"
+              onSubmitEditing={() => descriptionRef.current?.focus()}
             />
           </Field>
           <Field label="Description">
             <TextInput
+              ref={descriptionRef}
               style={[styles.input, styles.inputMultiline]}
               placeholderTextColor={colors.inkSoft}
               placeholder="What is this routine for?"
