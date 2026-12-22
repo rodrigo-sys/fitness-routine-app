@@ -1,18 +1,20 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { mockRoutines } from "@/src/data/mock_routines";
+import { Routine } from "@/src/types";
 
-export async function getRoutines() {
+export async function getRoutines(): Promise<Routine[]> {
   const routines = await AsyncStorage.getItem('routines');
   (globalThis as any).routines = routines;
 
-  if (!routines) return __DEV__ ? mockRoutines : [];
-
-  try {
-    const parsed = JSON.parse(routines);
-    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-    return __DEV__ ? mockRoutines : [];
-  } catch (error) {
-    console.error("Failed to parse routines JSON:", error);
-    return __DEV__ ? mockRoutines : [];
+  let stored: Routine[] = [];
+  if (routines) {
+    try {
+      const parsed = JSON.parse(routines);
+      if (Array.isArray(parsed)) stored = parsed;
+    } catch (error) {
+      console.error("Failed to parse routines JSON:", error);
+    }
   }
+
+  return __DEV__ ? [...stored, ...mockRoutines] : stored;
 }
