@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { Pressable, StyleSheet, Text, TextInput, TextInputInstance, View } from "react-native";
 import { Exercise, Routine, RoutineDetails } from "../types";
 import React, { useRef, useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -24,9 +24,9 @@ function ExerciseForm({ onAdd }: { onAdd: (exercise: Exercise) => void }) {
   const [repetitions, setRepetitions] = useState("");
   const [duration, setDuration] = useState("");
   const [error, setError] = useState("");
-  const setsRef = useRef<TextInput>(null);
-  const repsRef = useRef<TextInput>(null);
-  const durationRef = useRef<TextInput>(null);
+  const setsRef = useRef<TextInputInstance>(null);
+  const repsRef = useRef<TextInputInstance>(null);
+  const durationRef = useRef<TextInputInstance>(null);
 
   function submit() {
     const trimmed = name.trim();
@@ -146,7 +146,7 @@ export function RoutineForm() {
   const [stage, setStage] = useState<"exercises" | "details">("exercises");
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
-  const descriptionRef = useRef<TextInput>(null);
+  const descriptionRef = useRef<TextInputInstance>(null);
 
   function addExercise(exercise: Exercise) {
     setExercises((exs) => [...exs, exercise]);

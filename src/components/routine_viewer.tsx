@@ -181,11 +181,9 @@ export function CountDown({
   }
 
   useEffect(() => {
-    setRemaining(duration);
-    clear();
     if (autoStart) start();
     return clear;
-  }, [duration, autoStart]);
+  }, [autoStart]);
 
   return (
     <View style={styles.timerBlock}>
