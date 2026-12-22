@@ -1,209 +1,320 @@
-import { View, TextInput, StyleSheet } from "react-native";
+import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { Exercise, Routine, RoutineDetails } from "../types";
-import React, { useEffect, useState } from "react";
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import React, { useState } from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { router } from "expo-router";
+import { Ionicons } from "@expo/vector-icons";
 import AppButton from "./app_button";
+import { colors, radius, spacing, type } from "@/src/theme";
 
-const styles = StyleSheet.create({
-  input: {
-    height: 44,
-    marginBottom: 12,
-    marginHorizontal: 0,
-    padding: 14,
-    fontSize: 18,
-    fontWeight: '500',
-    fontFamily: 'system-ui',
-    borderWidth: 1,
-    borderColor: 'rgba(217, 119, 6, 0.3)',
-    borderRadius: 8,
-  },
-});
-
-function ExerciseForm({ onSubmit, submit }: { onSubmit: (exercise: Exercise, ...args: any) => void | any, submit: boolean }) {
-  const [name, setName] = useState('');
-  const [sets, setSets] = useState('');
-  const [repetitions, setRepetitions] = useState('');
-  const [duration, setDuration] = useState('');
-
-  (globalThis as any).submit = submit;
-
-  const clearForm = () => {
-    setName('')
-    setSets('')
-    setRepetitions('')
-    setDuration('')
-  }
-  const createExercise = () => (
-    /* creates exercise with the form values */
-    {
-      name,
-      sets: sets ? Number(sets) : 1,
-      repetitions: repetitions ? Number(repetitions) : 1,
-      duration: duration ? Number(duration) : undefined
-    })
-
-  useEffect(() => {
-    if (submit == true) {
-      const exercise = createExercise()
-      onSubmit(exercise);
-      clearForm();
-    }
-  }, [submit])
-
-  return (
-    <View style={{ padding: 16 }}>
-
-      <TextInput
-        style={styles.input}
-        placeholderTextColor='#666666'
-        placeholder='name*'
-        value={name}
-        onChangeText={setName}
-      />
-      <TextInput style={styles.input} placeholderTextColor='#666666'
-        placeholder='sets (1)'
-        value={sets}
-        onChangeText={setSets}
-      />
-      <TextInput style={styles.input} placeholderTextColor='#666666'
-        placeholder='repetitions (1)'
-        value={repetitions}
-        onChangeText={setRepetitions}
-      />
-      <TextInput style={styles.input} placeholderTextColor='#666666'
-        placeholder='duration (let it empty if does not apply)'
-        value={duration}
-        onChangeText={setDuration}
-      />
-
-    </View>
-  )
+function parsePositive(value: string, fallback: number) {
+  const n = Number(value);
+  return Number.isFinite(n) && n > 0 ? n : fallback;
 }
 
-function RoutineDetailsForm({ onSubmit, submit }: { onSubmit: (routineDetails: RoutineDetails, ...args: any) => void | any, submit: boolean }) {
-  const [name, setName] = useState('');
-  const [description, setDescription] = useState('');
+function parseOptionalPositive(value: string) {
+  if (!value.trim()) return undefined;
+  const n = Number(value);
+  return Number.isFinite(n) && n > 0 ? n : undefined;
+}
 
-  const clearForm = () => {
-    setName('')
-    setDescription('')
-  }
-  const createRoutineDetails = () => ({
-    name,
-    description
-  })
+function ExerciseForm({ onAdd }: { onAdd: (exercise: Exercise) => void }) {
+  const [name, setName] = useState("");
+  const [sets, setSets] = useState("");
+  const [repetitions, setRepetitions] = useState("");
+  const [duration, setDuration] = useState("");
+  const [error, setError] = useState("");
 
-  useEffect(() => {
-    if (submit == true) {
-      const routineDetails = createRoutineDetails()
-      onSubmit(routineDetails);
-      clearForm();
+  function submit() {
+    const trimmed = name.trim();
+    if (!trimmed) {
+      setError("Exercise name is required.");
+      return;
     }
-  }, [submit])
+    onAdd({
+      name: trimmed,
+      sets: parsePositive(sets, 1),
+      repetitions: parsePositive(repetitions, 1),
+      duration: parseOptionalPositive(duration),
+    });
+    setName("");
+    setSets("");
+    setRepetitions("");
+    setDuration("");
+    setError("");
+  }
 
   return (
-    <View>
-      <TextInput
-        style={styles.input}
-        placeholderTextColor='#666666'
-        placeholder='name*'
-        value={name}
-        onChangeText={setName}
-      />
-      <TextInput
-        style={styles.input}
-        placeholderTextColor='#666666'
-        placeholder='description (optional)'
-        value={description}
-        onChangeText={setDescription}
-      />
+    <View style={styles.card}>
+      <Text style={styles.cardTitle}>Add exercise</Text>
+      <Field label="Name" required>
+        <TextInput
+          style={styles.input}
+          placeholderTextColor={colors.inkSoft}
+          placeholder="e.g. Push-ups"
+          value={name}
+          onChangeText={(v) => {
+            setName(v);
+            if (error) setError("");
+          }}
+        />
+      </Field>
+      <View style={styles.row}>
+        <Field label="Sets" style={styles.half}>
+          <TextInput
+            style={styles.input}
+            placeholderTextColor={colors.inkSoft}
+            placeholder="1"
+            value={sets}
+            onChangeText={setSets}
+            keyboardType="number-pad"
+          />
+        </Field>
+        <Field label="Reps" style={styles.half}>
+          <TextInput
+            style={styles.input}
+            placeholderTextColor={colors.inkSoft}
+            placeholder="10"
+            value={repetitions}
+            onChangeText={setRepetitions}
+            keyboardType="number-pad"
+          />
+        </Field>
+      </View>
+      <Field label="Duration (seconds)" hint="Optional. Use for timed exercises like planks.">
+        <TextInput
+          style={styles.input}
+          placeholderTextColor={colors.inkSoft}
+          placeholder="30"
+          value={duration}
+          onChangeText={setDuration}
+          keyboardType="number-pad"
+        />
+      </Field>
+      {error ? <Text style={styles.error}>{error}</Text> : null}
+      <AppButton text="Add exercise" icon="add" variant="secondary" onPress={submit} />
     </View>
-  )
+  );
+}
+
+function Field({
+  label,
+  required,
+  hint,
+  style,
+  children,
+}: {
+  label: string;
+  required?: boolean;
+  hint?: string;
+  style?: any;
+  children: React.ReactNode;
+}) {
+  return (
+    <View style={[styles.field, style]}>
+      <Text style={styles.label}>
+        {label}
+        {required ? <Text style={styles.required}> *</Text> : null}
+      </Text>
+      {children}
+      {hint ? <Text style={styles.hint}>{hint}</Text> : null}
+    </View>
+  );
 }
 
 export function RoutineForm() {
-  const [exercises, setExercises] = useState([] as Exercise[]);
-  (globalThis as any).exercises = exercises;
+  const [exercises, setExercises] = useState<Exercise[]>([]);
+  const [name, setName] = useState("");
+  const [description, setDescription] = useState("");
+  const [stage, setStage] = useState<"exercises" | "details">("exercises");
+  const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
 
-  const [routineDetails, setRoutineDetails] = useState({} as RoutineDetails);
-
-
-  const [submitExercise, setSubmitExercise] = useState(false);
-  const [submitRoutineDetails, setSubmitRoutineDetails] = useState(false);
-
-  function onExerciseSubmit(new_exercise: Exercise) {
-    // update exercises array
-    setExercises((exs) => [...exs, new_exercise]);
-    // reset submit state
-    setSubmitExercise(false);
+  function addExercise(exercise: Exercise) {
+    setExercises((exs) => [...exs, exercise]);
   }
 
-  async function saveRoutine(routine: Routine) {
+  function removeExercise(index: number) {
+    setExercises((exs) => exs.filter((_, i) => i !== index));
+  }
+
+  function goToDetails() {
+    if (exercises.length === 0) {
+      setError("Add at least one exercise before continuing.");
+      return;
+    }
+    setError("");
+    setStage("details");
+  }
+
+  async function saveRoutine() {
+    const trimmed = name.trim();
+    if (!trimmed) {
+      setError("Routine name is required.");
+      return;
+    }
+    if (exercises.length === 0) {
+      setError("Add at least one exercise.");
+      return;
+    }
+
+    const details: RoutineDetails = { name: trimmed, description: description.trim() || undefined };
+    const routine: Routine = { ...details, exercises };
+    setSaving(true);
     try {
-      const routines = await AsyncStorage.getItem('routines') || '[]';
-      await AsyncStorage.setItem(
-        'routines',
-        JSON.stringify([...JSON.parse(routines), routine])
-      );
-    } catch (e) {
-      console.log('Error saving routine', e)
+      const raw = (await AsyncStorage.getItem("routines")) || "[]";
+      const existing = JSON.parse(raw);
+      const list = Array.isArray(existing) ? existing : [];
+      await AsyncStorage.setItem("routines", JSON.stringify([...list, routine]));
+      router.replace("/");
+    } catch {
+      setError("Could not save the routine. Please try again.");
+      setSaving(false);
     }
   }
 
-  async function onRoutineDetailsSubmit(routineDetails: RoutineDetails) {
-    // update routine details
-    setRoutineDetails(routineDetails);
-    // reset submit state
-    setSubmitRoutineDetails(false);
-
-    const routine: Routine = { ...routineDetails, exercises };
-    await saveRoutine(routine)
-  }
-
-  const [showRoutineDetailsForm, setShowRoutineDetailsForm] = useState(false)
-  const [showExerciseForm, setShowExerciseForm] = useState(true)
-
   return (
-    <View >
-
-      {
-        showExerciseForm &&
-        <>
-          <ExerciseForm onSubmit={onExerciseSubmit} submit={submitExercise} />
-          <AppButton
-            text="add another exercise"
-            style={{ padding: 14, alignItems: 'center', justifyContent: 'center', borderRadius: 0, marginBottom: 12 }}
-            textStyle={{ fontSize: 18, fontWeight: '600' }}
-            onPress={() => setSubmitExercise(true)}
-          />
-          <AppButton
-            text="finish"
-            style={{ padding: 14, alignItems: 'center', justifyContent: 'center', borderRadius: 0 }}
-            textStyle={{ fontSize: 18, fontWeight: '600' }}
-            onPress={() => {
-              setShowRoutineDetailsForm(true);
-              setShowExerciseForm(false);
-            }}
-          />
-        </>
-      }
-
-      {
-        showRoutineDetailsForm &&
-        <>
-          <RoutineDetailsForm onSubmit={onRoutineDetailsSubmit} submit={submitRoutineDetails} />
-          <View style={{ marginHorizontal: -16 }}>
-            <AppButton
-              text="save"
-              style={{ padding: 14, alignItems: 'center', justifyContent: 'center', borderRadius: 0 }}
-              textStyle={{ fontSize: 18, fontWeight: '600' }}
-              onPress={() => setSubmitRoutineDetails(true)}
-            />
+    <View style={styles.wrap}>
+      <View style={styles.summary}>
+        <View style={styles.summaryTop}>
+          <Text style={styles.sectionLabel}>Exercises</Text>
+          <Text style={styles.count}>{exercises.length}</Text>
+        </View>
+        {exercises.length === 0 ? (
+          <Text style={styles.summaryEmpty}>No exercises yet. Add the first one below.</Text>
+        ) : (
+          <View style={styles.exerciseList}>
+            {exercises.map((ex, i) => (
+              <View key={`${ex.name}-${i}`} style={styles.exerciseRow}>
+                <View style={styles.exerciseInfo}>
+                  <Text style={styles.exerciseName}>{ex.name}</Text>
+                  <Text style={styles.exerciseMeta}>
+                    {ex.sets} {ex.sets === 1 ? "set" : "sets"}
+                    {ex.repetitions != null ? ` · ${ex.repetitions} reps` : ""}
+                    {ex.duration != null ? ` · ${ex.duration}s` : ""}
+                  </Text>
+                </View>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={`Remove ${ex.name}`}
+                  onPress={() => removeExercise(i)}
+                  hitSlop={8}
+                  style={({ pressed }) => [styles.removeButton, pressed && styles.removeButtonPressed]}
+                >
+                  <Ionicons name="close" size={18} color={colors.inkMuted} />
+                </Pressable>
+              </View>
+            ))}
           </View>
+        )}
+      </View>
+
+      {stage === "exercises" ? (
+        <>
+          <ExerciseForm onAdd={addExercise} />
+          {error ? <Text style={styles.error}>{error}</Text> : null}
+          <AppButton text="Continue" onPress={goToDetails} style={styles.primaryAction} />
         </>
-      }
-
+      ) : (
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>Routine details</Text>
+          <Field label="Routine name" required>
+            <TextInput
+              style={styles.input}
+              placeholderTextColor={colors.inkSoft}
+              placeholder="e.g. Morning strength"
+              value={name}
+              onChangeText={(v) => {
+                setName(v);
+                if (error) setError("");
+              }}
+            />
+          </Field>
+          <Field label="Description">
+            <TextInput
+              style={[styles.input, styles.inputMultiline]}
+              placeholderTextColor={colors.inkSoft}
+              placeholder="What is this routine for?"
+              value={description}
+              onChangeText={setDescription}
+              multiline
+            />
+          </Field>
+          {error ? <Text style={styles.error}>{error}</Text> : null}
+          <View style={styles.actions}>
+            <AppButton text="Back" variant="secondary" onPress={() => setStage("exercises")} style={styles.actionBtn} />
+            <AppButton text={saving ? "Saving..." : "Save routine"} onPress={saveRoutine} disabled={saving} style={styles.actionBtn} />
+          </View>
+        </View>
+      )}
     </View>
-
-  )
+  );
 }
+
+const styles = StyleSheet.create({
+  wrap: { gap: spacing.lg },
+  summary: {
+    backgroundColor: colors.surface,
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: colors.line,
+    padding: spacing.lg,
+    gap: spacing.md,
+  },
+  summaryTop: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
+  sectionLabel: { ...type.section },
+  count: { ...type.muted, fontVariant: ["tabular-nums"] },
+  summaryEmpty: { ...type.muted },
+  exerciseList: { gap: spacing.sm },
+  exerciseRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing.md,
+    paddingVertical: spacing.sm,
+    borderTopWidth: 1,
+    borderTopColor: colors.line,
+  },
+  exerciseInfo: { flex: 1, gap: 2 },
+  exerciseName: { fontSize: 16, fontWeight: "600", color: colors.ink },
+  exerciseMeta: { fontSize: 13, lineHeight: 18, color: colors.inkMuted },
+  removeButton: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: colors.bg,
+  },
+  removeButtonPressed: { backgroundColor: colors.surfaceAlt },
+  card: {
+    backgroundColor: colors.surface,
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: colors.line,
+    padding: spacing.lg,
+    gap: spacing.md,
+  },
+  cardTitle: { fontSize: 18, fontWeight: "700", color: colors.ink, marginBottom: spacing.xs },
+  field: { gap: 6 },
+  label: { ...type.label },
+  required: { color: colors.danger },
+  hint: { fontSize: 13, lineHeight: 18, color: colors.inkMuted },
+  input: {
+    minHeight: 48,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.md,
+    fontSize: 16,
+    color: colors.ink,
+    backgroundColor: colors.bg,
+    borderWidth: 1,
+    borderColor: colors.line,
+    borderRadius: radius.sm,
+  },
+  inputMultiline: { minHeight: 96, textAlignVertical: "top" },
+  row: { flexDirection: "row", gap: spacing.md },
+  half: { flex: 1 },
+  error: { color: colors.danger, fontSize: 14, lineHeight: 20 },
+  primaryAction: { marginTop: spacing.sm },
+  actions: { flexDirection: "row", gap: spacing.md, marginTop: spacing.sm },
+  actionBtn: { flex: 1 },
+});
