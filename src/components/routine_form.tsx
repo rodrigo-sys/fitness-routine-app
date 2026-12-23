@@ -193,14 +193,12 @@ export function RoutineForm() {
 
   return (
     <View style={styles.wrap}>
-      <View style={styles.summary}>
-        <View style={styles.summaryTop}>
-          <Text style={styles.sectionLabel}>Exercises</Text>
-          <Text style={styles.count}>{exercises.length}</Text>
-        </View>
-        {exercises.length === 0 ? (
-          <Text style={styles.summaryEmpty}>No exercises yet. Add the first one below.</Text>
-        ) : (
+      {exercises.length > 0 ? (
+        <View style={styles.summary}>
+          <View style={styles.summaryTop}>
+            <Text style={styles.sectionLabel}>Exercises</Text>
+            <Text style={styles.count}>{exercises.length}</Text>
+          </View>
           <View style={styles.exerciseList}>
             {exercises.map((ex, i) => (
               <View key={`${ex.name}-${i}`} style={styles.exerciseRow}>
@@ -224,8 +222,8 @@ export function RoutineForm() {
               </View>
             ))}
           </View>
-        )}
-      </View>
+        </View>
+      ) : null}
 
       {stage === "exercises" ? (
         <>
