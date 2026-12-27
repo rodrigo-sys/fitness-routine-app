@@ -1,10 +1,11 @@
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
+import { KeyboardProvider } from "react-native-keyboard-controller";
 import { colors, statusBarStyle } from "@/src/theme";
 
 export default function RootLayout() {
   return (
-    <>
+    <KeyboardProvider>
       <StatusBar style={statusBarStyle} />
       <Stack
         screenOptions={{
@@ -20,6 +21,6 @@ export default function RootLayout() {
         <Stack.Screen name="routines/new" options={{ title: "New routine" }} />
         <Stack.Screen name="routines/[id]" options={{ title: "Routine" }} />
       </Stack>
-    </>
+    </KeyboardProvider>
   );
 }
