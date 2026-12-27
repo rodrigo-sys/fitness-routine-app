@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View } from "react-native";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { Routine } from "@/src/types";
@@ -109,15 +109,15 @@ export function RoutineViewer(routine: Routine) {
               <Text style={styles.counterLabel}>Target reps</Text>
               <Text style={styles.counterValue}>{exercise.repetitions ?? 0}</Text>
               <View style={styles.counterControls}>
-                <AppButton icon="remove-outline" variant="secondary" onPress={decrementRep} style={styles.iconButton} />
-                <AppButton icon="add" variant="secondary" onPress={incrementRep} style={styles.iconButton} />
+                <AppButton testID="decrease-rep" icon="remove-outline" accessibilityLabel="Decrease rep" variant="secondary" onPress={decrementRep} style={styles.iconButton} />
+                <AppButton testID="increase-rep" icon="add" accessibilityLabel="Increase rep" variant="secondary" onPress={incrementRep} style={styles.iconButton} />
               </View>
             </>
           )}
         </View>
       </View>
 
-      <AppButton text="Complete set" onPress={incrementSet} style={styles.primaryAction} />
+      <AppButton testID="complete-set" text="Complete set" onPress={incrementSet} style={styles.primaryAction} />
       <Text style={styles.hint}>
         {exercise.duration != null ? "Timer advances reps automatically when it reaches zero." : "Use + / - to track reps, or complete the whole set."}
       </Text>
@@ -144,6 +144,7 @@ export function CountDown({
   autoStart?: boolean;
 }) {
   const [remaining, setRemaining] = useState(duration);
+  const remainingRef = useRef(duration);
   const [running, setRunning] = useState(false);
   const interval = useRef<ReturnType<typeof setInterval> | null>(null);
   const onFinishRef = useRef(onFinish);
@@ -152,45 +153,43 @@ export function CountDown({
     onFinishRef.current = onFinish;
   }, [onFinish]);
 
-  function clear() {
+  const clear = useCallback(() => {
     if (interval.current !== null) clearInterval(interval.current);
     interval.current = null;
     setRunning(false);
-  }
+  }, []);
 
-  function start() {
+  const start = useCallback(() => {
     if (interval.current !== null) return;
     setRunning(true);
     interval.current = setInterval(() => {
-      setRemaining((r) => {
-        if (r <= 1) {
-          if (interval.current !== null) clearInterval(interval.current);
-          interval.current = null;
-          setRunning(false);
-          onFinishRef.current?.();
-          return 0;
-        }
-        return r - 1;
-      });
+      const next = remainingRef.current - 1;
+      remainingRef.current = next;
+      setRemaining(Math.max(0, next));
+      if (next <= 0) {
+        clear();
+        onFinishRef.current?.();
+      }
     }, 1000);
-  }
+  }, [clear]);
 
   function reset() {
     clear();
+    remainingRef.current = duration;
     setRemaining(duration);
   }
 
   useEffect(() => {
     if (autoStart) start();
     return clear;
-  }, [autoStart]);
+  }, [autoStart, start, clear]);
 
   return (
     <View style={styles.timerBlock}>
       <Text style={styles.counterLabel}>Seconds left</Text>
       <Text style={styles.timerValue}>{remaining}</Text>
       <View style={styles.counterControls}>
-        <AppButton icon={running ? "pause" : "play"} variant="secondary" onPress={running ? clear : start} style={styles.iconButton} />
+        <AppButton testID="timer-play" icon={running ? "pause" : "play"} variant="secondary" onPress={running ? clear : start} style={styles.iconButton} />
         <AppButton icon="refresh" variant="secondary" onPress={reset} style={styles.iconButton} />
       </View>
     </View>

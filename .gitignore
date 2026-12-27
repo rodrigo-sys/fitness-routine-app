@@ -41,3 +41,7 @@ app-example
 # generated native folders
 /ios
 /android
+
+# Maestro recordings
+.maestro/recordings/
+*.mp4

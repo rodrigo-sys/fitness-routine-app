@@ -1,0 +1,23 @@
+appId: com.chavezrodrigo.fitnessroutineapp
+---
+- tapOn:
+    id: "exercise-name"
+- inputText: ${NAME}
+- swipe:
+    start: "5%,45%"
+    end: "5%,28%"
+- tapOn:
+    id: "exercise-sets"
+- inputText: ${SETS}
+- tapOn:
+    id: "exercise-reps"
+- inputText: ${REPS}
+- runFlow:
+    when:
+      true: ${DURATION !== ""}
+    commands:
+      - tapOn:
+          id: "exercise-duration"
+      - inputText: ${DURATION}
+- tapOn:
+    id: "keyboard-add"

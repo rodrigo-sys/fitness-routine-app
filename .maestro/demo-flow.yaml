@@ -1,0 +1,47 @@
+appId: com.chavezrodrigo.fitnessroutineapp
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Routines"
+- tapOn: "New routine"
+- assertVisible: "Create a routine"
+- tapOn:
+    id: "exercise-name"
+- inputText: "Demo Push-ups"
+- swipe:
+    start: "5%,45%"
+    end: "5%,28%"
+- tapOn:
+    id: "exercise-sets"
+- inputText: "2"
+- tapOn:
+    id: "exercise-reps"
+- inputText: "3"
+- tapOn:
+    id: "keyboard-add"
+- assertVisible: "2 sets · 3 reps"
+- tapOn:
+    id: "keyboard-continue"
+- tapOn:
+    id: "routine-name"
+- inputText: "Demo Routine"
+- swipe:
+    start: "5%,45%"
+    end: "5%,28%"
+- tapOn: "Save routine"
+- assertVisible: "Demo Routine"
+- tapOn: "Demo Routine"
+- assertVisible: "Exercise 1 of 1"
+- tapOn:
+    id: "increase-rep"
+- tapOn:
+    id: "increase-rep"
+- tapOn:
+    id: "complete-set"
+- tapOn:
+    id: "increase-rep"
+- tapOn:
+    id: "increase-rep"
+- tapOn:
+    id: "complete-set"
+- assertVisible: "Workout complete"

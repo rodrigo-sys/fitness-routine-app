@@ -1,0 +1,52 @@
+appId: com.chavezrodrigo.fitnessroutineapp
+---
+- runFlow:
+    when:
+      true: ${RECORD == 'true'}
+    commands:
+      - startRecording: screen-only
+- launchApp:
+    clearState: true
+- runScript: data/demo_data.js
+- assertVisible: "Routines"
+- tapOn: "New routine"
+- assertVisible: "Create a routine"
+
+- evalScript: ${output.index = 0}
+- repeat:
+    while:
+      true: ${output.index < output.createRoutine.exercises.length}
+    commands:
+      - runFlow:
+          file: subflows/add-exercise.yaml
+          env:
+            NAME: ${output.createRoutine.exercises[output.index].name}
+            SETS: ${String(output.createRoutine.exercises[output.index].sets)}
+            REPS: ${String(output.createRoutine.exercises[output.index].reps)}
+            DURATION: '${output.createRoutine.exercises[output.index].duration != null ? String(output.createRoutine.exercises[output.index].duration) : ""}'
+      - evalScript: ${output.index++}
+
+- tapOn:
+    id: "keyboard-continue"
+- tapOn:
+    id: "routine-name"
+- inputText: ${output.createRoutine.name}
+- swipe:
+    start: "5%,45%"
+    end: "5%,28%"
+- tapOn:
+    id: "routine-description"
+- inputText: ${output.createRoutine.description}
+- tapOn: "Save routine"
+
+- assertVisible: ${output.createRoutine.name}
+- assertVisible: ${output.createRoutine.description}
+- assertVisible: "4 exercises"
+- tapOn: ${output.createRoutine.name}
+- assertVisible: "Exercise 1 of 4"
+- assertVisible: "Push-ups"
+- runFlow:
+    when:
+      true: ${RECORD == 'true'}
+    commands:
+      - stopRecording

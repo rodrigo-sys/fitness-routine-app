@@ -1,0 +1,62 @@
+appId: com.chavezrodrigo.fitnessroutineapp
+---
+- runFlow:
+    when:
+      true: ${RECORD == 'true'}
+    commands:
+      - startRecording: screen-only
+- launchApp:
+    clearState: true
+- runScript: data/demo_data.js
+- assertVisible: "Routines"
+- assertVisible: "Indoor Basics"
+- assertVisible: "Morning Mobility"
+- assertVisible: "Core Focus"
+
+- tapOn: ${output.viewRoutine.name}
+- assertVisible: "Light warmup to start the day"
+- assertVisible: "Exercise 1 of 3"
+
+# - assertVisible: "Jumping Jacks"
+- tapOn:
+    id: "increase-rep"
+    repeat: 19
+    delay: 240
+- assertVisible: "20/20"
+- tapOn:
+    id: "complete-set"
+    repeat: 2
+    delay: 150
+
+# - assertVisible: "Mountain Climbers"
+- tapOn:
+    id: "timer-play"
+- extendedWaitUntil:
+    visible: "2/20"
+    timeout: 40000
+- tapOn:
+    id: "complete-set"
+- tapOn:
+    id: "complete-set"
+- tapOn:
+    id: "complete-set"
+
+# - assertVisible: "Burpees"
+- tapOn:
+    id: "increase-rep"
+    repeat: 7
+    delay: 240
+- assertVisible: "8/8"
+- tapOn:
+    id: "complete-set"
+    repeat: 3
+    delay: 150
+
+- assertVisible: "Workout complete"
+- tapOn: "Back to routines"
+- assertVisible: "Routines"
+- runFlow:
+    when:
+      true: ${RECORD == 'true'}
+    commands:
+      - stopRecording
