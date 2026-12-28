@@ -29,10 +29,10 @@ Fitness Routine App is an Expo and React Native app for building and running wor
   </tr>
   <tr>
     <td>
-      <video src="assets/demos/view-routine-demo.mp4" autoplay loop muted playsinline width="100%"></video>
+      <video src="https://github.com/user-attachments/assets/38b6305a-e21a-40eb-b1d3-e7d62005d369" width="100%"></video>
     </td>
     <td>
-      <video src="assets/demos/create-routine-demo.mp4" autoplay loop muted playsinline width="100%"></video>
+      <video src="https://github.com/user-attachments/assets/ab811f4b-ceb6-4c77-9694-3cc47ace0cdb" width="100%"></video>
     </td>
   </tr>
 </table>
