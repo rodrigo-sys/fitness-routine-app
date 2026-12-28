@@ -1,50 +1,98 @@
-# Welcome to your Expo app 👋
+<p align="center">
+  <a href="#overview">Overview</a> •
+  <a href="#demos">Demos</a> •
+  <a href="#features">Features</a> •
+  <a href="#installation">Installation</a> •
+  <a href="#development--build">Development & Build</a>
+</p>
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+---
 
-## Get started
+# Fitness Routine App 🏋️
 
-1. Install dependencies
+<div id="overview"></div>
 
-   ```bash
-   npm install
-   ```
+## 📖 Overview
 
-2. Start the app
+Fitness Routine App is an Expo and React Native app for building and running workout routines. It handles routine creation, step-by-step workout sessions with rest timers, and stores your data locally using AsyncStorage.
 
-   ```bash
-   npx expo start
-   ```
+---
 
-In the output, you'll find options to open the app in a
+<div id="demos"></div>
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## 🎥 Demos
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+<table>
+  <tr>
+    <td align="center"><b>View Routine</b></td>
+    <td align="center"><b>Create Routine</b></td>
+  </tr>
+  <tr>
+    <td>
+      <video src="assets/demos/view-routine-demo.mp4" autoplay loop muted playsinline width="100%"></video>
+    </td>
+    <td>
+      <video src="assets/demos/create-routine-demo.mp4" autoplay loop muted playsinline width="100%"></video>
+    </td>
+  </tr>
+</table>
 
-## Get a fresh project
+---
 
-When you're ready, run:
+<div id="features"></div>
+
+## ✨ Features
+
+- **Routine Management:** Add, edit, and organize workouts with sets, reps, and exercise durations.
+- **Workout Sessions:** Follow workouts step-by-step using the session flow state machine (`src/utils/session_flow.ts`).
+- **Timers:** Built-in rest intervals and auto-start timers for timed exercises.
+- **Local Storage:** Saves routines in AsyncStorage (`src/utils/utils.ts`) with mock data fallback in development.
+- **Multi-platform:** Runs on Android, iOS, and Web via Expo.
+
+---
+
+<div id="installation"></div>
+
+## 📦 Installation
+
+Clone the repo and install dependencies with [pnpm](https://pnpm.io/):
 
 ```bash
-npm run reset-project
+git clone https://github.com/rodrigo-sys/fitness-routine-app.git
+cd fitness-routine-app
+pnpm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+---
 
-## Learn more
+<div id="development--build"></div>
 
-To learn more about developing your project with Expo, look at the following resources:
+## 🔨 Development & Build
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### Run locally
 
-## Join the community
+Start the Expo dev server:
 
-Join our community of developers creating universal apps.
+```bash
+pnpm start
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Platform shortcuts:
+- Android: `pnpm android`
+- iOS: `pnpm ios`
+- Web: `pnpm web`
+
+### Check code
+
+```bash
+pnpm lint
+pnpm exec tsc --noEmit
+```
+
+### Build with EAS
+
+Configured in `eas.json`:
+
+```bash
+eas build -p android --profile preview
+```
